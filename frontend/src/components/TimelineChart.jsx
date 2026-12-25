@@ -46,7 +46,9 @@ export default function TimelineChart({ timeline = [] }) {
       </div>
 
       {chartData.length === 0 ? (
-        <p className="panel-subtitle">No timeline data available.</p>
+        <div style={{ height: 240, display: "grid", placeItems: "center" }}>
+          <p className="panel-subtitle">No timeline data available.</p>
+        </div>
       ) : (
         <div style={{ width: "100%", height: 290 }}>
           <ResponsiveContainer>

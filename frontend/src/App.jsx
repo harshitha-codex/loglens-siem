@@ -357,6 +357,18 @@ export default function App() {
             </div>
           </div>
 
+          {summary.parsed_lines === 0 && summary.failed_lines > 0 && (
+            <div className="error-banner" style={{ background: "rgba(234, 179, 8, 0.12)", borderColor: "rgba(234, 179, 8, 0.4)", color: "#fde68a" }}>
+              <AlertTriangle size={18} />
+              <span>
+                No valid Apache/Nginx Common or Combined Log Format lines were found in{" "}
+                <strong>{report.source}</strong> ({summary.failed_lines} unparsed line
+                {summary.failed_lines !== 1 ? "s" : ""}). Upload a valid access log or click{" "}
+                <strong>Load Demo Log</strong> to view sample attack analytics.
+              </span>
+            </div>
+          )}
+
           <section className="kpi-grid">
             <div className="kpi-card kpi-accent">
               <div className="kpi-header">

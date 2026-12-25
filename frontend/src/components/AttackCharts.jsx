@@ -45,26 +45,32 @@ export default function AttackCharts({ attackTypes = {}, severityCounts = {} }) 
           </div>
         </div>
         <div style={{ width: "100%", height: 240 }}>
-          <ResponsiveContainer>
-            <BarChart data={typeData} layout="vertical" margin={{ top: 4, right: 20, left: 20, bottom: 4 }}>
-              <CartesianGrid stroke="#1e2d47" strokeDasharray="3 3" horizontal={false} />
-              <XAxis type="number" stroke="#94a3b8" fontSize={12} allowDecimals={false} />
-              <YAxis type="category" dataKey="name" stroke="#cbd5e1" fontSize={11} width={115} />
-              <Tooltip
-                contentStyle={{
-                  background: "#080d18",
-                  border: "1px solid #2d4266",
-                  borderRadius: 8,
-                  fontSize: 12,
-                }}
-              />
-              <Bar dataKey="count" name="Matches" radius={[0, 6, 6, 0]}>
-                {typeData.map((entry, idx) => (
-                  <Cell key={entry.name} fill={BAR_COLORS[idx % BAR_COLORS.length]} />
-                ))}
-              </Bar>
-            </BarChart>
-          </ResponsiveContainer>
+          {typeData.length === 0 ? (
+            <div style={{ height: "100%", display: "grid", placeItems: "center" }}>
+              <p className="panel-subtitle">No attack vectors detected.</p>
+            </div>
+          ) : (
+            <ResponsiveContainer>
+              <BarChart data={typeData} layout="vertical" margin={{ top: 4, right: 20, left: 20, bottom: 4 }}>
+                <CartesianGrid stroke="#1e2d47" strokeDasharray="3 3" horizontal={false} />
+                <XAxis type="number" stroke="#94a3b8" fontSize={12} allowDecimals={false} />
+                <YAxis type="category" dataKey="name" stroke="#cbd5e1" fontSize={11} width={115} />
+                <Tooltip
+                  contentStyle={{
+                    background: "#080d18",
+                    border: "1px solid #2d4266",
+                    borderRadius: 8,
+                    fontSize: 12,
+                  }}
+                />
+                <Bar dataKey="count" name="Matches" radius={[0, 6, 6, 0]}>
+                  {typeData.map((entry, idx) => (
+                    <Cell key={entry.name} fill={BAR_COLORS[idx % BAR_COLORS.length]} />
+                  ))}
+                </Bar>
+              </BarChart>
+            </ResponsiveContainer>
+          )}
         </div>
       </section>
 
@@ -79,33 +85,39 @@ export default function AttackCharts({ attackTypes = {}, severityCounts = {} }) 
           </div>
         </div>
         <div style={{ width: "100%", height: 240 }}>
-          <ResponsiveContainer>
-            <PieChart>
-              <Pie
-                data={severityData}
-                dataKey="value"
-                nameKey="name"
-                cx="50%"
-                cy="50%"
-                innerRadius={58}
-                outerRadius={88}
-                paddingAngle={3}
-              >
-                {severityData.map((entry) => (
-                  <Cell key={entry.key} fill={SEVERITY_COLORS[entry.key] || "#38bdf8"} />
-                ))}
-              </Pie>
-              <Tooltip
-                contentStyle={{
-                  background: "#080d18",
-                  border: "1px solid #2d4266",
-                  borderRadius: 8,
-                  fontSize: 12,
-                }}
-              />
-              <Legend wrapperStyle={{ fontSize: 12 }} />
-            </PieChart>
-          </ResponsiveContainer>
+          {severityData.length === 0 ? (
+            <div style={{ height: "100%", display: "grid", placeItems: "center" }}>
+              <p className="panel-subtitle">No threat severity data available.</p>
+            </div>
+          ) : (
+            <ResponsiveContainer>
+              <PieChart>
+                <Pie
+                  data={severityData}
+                  dataKey="value"
+                  nameKey="name"
+                  cx="50%"
+                  cy="50%"
+                  innerRadius={58}
+                  outerRadius={88}
+                  paddingAngle={3}
+                >
+                  {severityData.map((entry) => (
+                    <Cell key={entry.key} fill={SEVERITY_COLORS[entry.key] || "#38bdf8"} />
+                  ))}
+                </Pie>
+                <Tooltip
+                  contentStyle={{
+                    background: "#080d18",
+                    border: "1px solid #2d4266",
+                    borderRadius: 8,
+                    fontSize: 12,
+                  }}
+                />
+                <Legend wrapperStyle={{ fontSize: 12 }} />
+              </PieChart>
+            </ResponsiveContainer>
+          )}
         </div>
       </section>
     </div>
