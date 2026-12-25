@@ -66,6 +66,7 @@ export default function TimelineChart({ timeline = [] }) {
                 strokeWidth={2.5}
                 dot={{ r: 4, fill: "#f43f5e" }}
                 activeDot={{ r: 6 }}
+                isAnimationActive={false}
               />
               <Line
                 type="monotone"
@@ -75,6 +76,7 @@ export default function TimelineChart({ timeline = [] }) {
                 strokeWidth={2}
                 strokeDasharray="5 4"
                 dot={{ r: 3, fill: "#38bdf8" }}
+                isAnimationActive={false}
               />
             </LineChart>
           </ResponsiveContainer>

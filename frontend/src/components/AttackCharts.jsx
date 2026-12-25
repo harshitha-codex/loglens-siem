@@ -51,10 +51,10 @@ export default function AttackCharts({ attackTypes = {}, severityCounts = {} }) 
             </div>
           ) : (
             <ResponsiveContainer>
-              <BarChart data={typeData} layout="vertical" margin={{ top: 4, right: 20, left: 20, bottom: 4 }}>
+              <BarChart data={typeData} layout="vertical" margin={{ top: 4, right: 20, left: 6, bottom: 4 }}>
                 <CartesianGrid stroke="#1e2d47" strokeDasharray="3 3" horizontal={false} />
                 <XAxis type="number" stroke="#94a3b8" fontSize={12} allowDecimals={false} />
-                <YAxis type="category" dataKey="name" stroke="#cbd5e1" fontSize={11} width={115} />
+                <YAxis type="category" dataKey="name" stroke="#cbd5e1" fontSize={12} width={132} />
                 <Tooltip
                   contentStyle={{
                     background: "#080d18",
@@ -63,7 +63,7 @@ export default function AttackCharts({ attackTypes = {}, severityCounts = {} }) 
                     fontSize: 12,
                   }}
                 />
-                <Bar dataKey="count" name="Matches" radius={[0, 6, 6, 0]}>
+                <Bar dataKey="count" name="Matches" radius={[0, 6, 6, 0]} isAnimationActive={false}>
                   {typeData.map((entry, idx) => (
                     <Cell key={entry.name} fill={BAR_COLORS[idx % BAR_COLORS.length]} />
                   ))}
@@ -101,6 +101,7 @@ export default function AttackCharts({ attackTypes = {}, severityCounts = {} }) 
                   innerRadius={58}
                   outerRadius={88}
                   paddingAngle={3}
+                  isAnimationActive={false}
                 >
                   {severityData.map((entry) => (
                     <Cell key={entry.key} fill={SEVERITY_COLORS[entry.key] || "#38bdf8"} />

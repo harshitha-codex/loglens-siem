@@ -91,6 +91,11 @@ export default function App() {
   const [isDragging, setIsDragging] = useState(false);
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const autoDemo = params.get("demo");
+    if (autoDemo === "demo" || autoDemo === "ecommerce") {
+      submitAsyncJob(fetch(`/api/jobs?sample=${autoDemo}`, { method: "POST" }));
+    }
     return () => {
       if (pollTimerRef.current) clearTimeout(pollTimerRef.current);
     };
@@ -468,13 +473,12 @@ export default function App() {
             </section>
           )}
 
-          <div className="panel-grid-2">
-            <TimelineChart timeline={report.timeline} />
-            <AttackCharts
-              attackTypes={summary.attack_types}
-              severityCounts={summary.severity_counts}
-            />
-          </div>
+          <TimelineChart timeline={report.timeline} />
+
+          <AttackCharts
+            attackTypes={summary.attack_types}
+            severityCounts={summary.severity_counts}
+          />
 
           <GeoMap geoSummary={report.geo_summary} geoSource={report.geo_source} />
 
