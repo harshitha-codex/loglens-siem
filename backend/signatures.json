@@ -1,0 +1,136 @@
+{
+  "version": "1.0.0",
+  "description": "LogLens attack signature database for Apache/Nginx HTTP access log threat detection.",
+  "brute_force": {
+    "status_code": 401,
+    "threshold": 5,
+    "window_seconds": 300,
+    "type": "brute_force",
+    "severity": "high",
+    "risk_score": 80,
+    "description": "High frequency of 401 Unauthorized responses from a single IP address."
+  },
+  "signatures": [
+    {
+      "id": "sqli-or-boolean",
+      "name": "SQL Injection (Boolean Tautology)",
+      "type": "sql_injection",
+      "severity": "high",
+      "risk_score": 85,
+      "target": "path",
+      "pattern": "(?:'|\"|%27|%22)\\s*(?:or|and)\\s+(?:\\d+\\s*=\\s*\\d+|['\"]?[a-z]+['\"]?\\s*=\\s*['\"]?[a-z]+['\"]?)",
+      "flags": ["IGNORECASE"],
+      "description": "Detects boolean-based SQL injection payloads such as ' OR 1=1."
+    },
+    {
+      "id": "sqli-union-select",
+      "name": "SQL Injection (UNION SELECT)",
+      "type": "sql_injection",
+      "severity": "critical",
+      "risk_score": 95,
+      "target": "path",
+      "pattern": "\\bunion\\s+(?:all\\s+)?select\\b",
+      "flags": ["IGNORECASE"],
+      "description": "Detects UNION SELECT SQL injection extraction attempts."
+    },
+    {
+      "id": "sqli-comment-probe",
+      "name": "SQL Injection (Comment / Drop / Sleep)",
+      "type": "sql_injection",
+      "severity": "high",
+      "risk_score": 80,
+      "target": "path",
+      "pattern": "(?:;\\s*(?:drop|delete|insert|update|alter)\\s+(?:table|database)|\\bsleep\\s*\\(\\s*\\d+\\s*\\)|\\bbenchmark\\s*\\(|information_schema)",
+      "flags": ["IGNORECASE"],
+      "description": "Detects destructive, time-based, or schema-enumeration SQL injection attempts."
+    },
+    {
+      "id": "xss-script-tag",
+      "name": "Cross-Site Scripting (<script> Tag)",
+      "type": "xss",
+      "severity": "high",
+      "risk_score": 80,
+      "target": "path",
+      "pattern": "<\\s*/?\\s*script\\b[^>]*>",
+      "flags": ["IGNORECASE"],
+      "description": "Detects inline or closing HTML <script> tags in request paths or query strings."
+    },
+    {
+      "id": "xss-javascript-uri",
+      "name": "Cross-Site Scripting (javascript: URI)",
+      "type": "xss",
+      "severity": "high",
+      "risk_score": 75,
+      "target": "path",
+      "pattern": "javascript\\s*:",
+      "flags": ["IGNORECASE"],
+      "description": "Detects javascript: pseudo-protocol XSS vectors."
+    },
+    {
+      "id": "xss-event-handler",
+      "name": "Cross-Site Scripting (Event Handler)",
+      "type": "xss",
+      "severity": "medium",
+      "risk_score": 60,
+      "target": "path",
+      "pattern": "\\b(?:onerror|onload|onclick|onmouseover|onfocus)\\s*=",
+      "flags": ["IGNORECASE"],
+      "description": "Detects inline DOM event handler XSS payloads."
+    },
+    {
+      "id": "traversal-dot-dot-slash",
+      "name": "Directory Traversal (Relative Path Escape)",
+      "type": "directory_traversal",
+      "severity": "high",
+      "risk_score": 85,
+      "target": "path",
+      "pattern": "(?:\\.\\.[\\/\\\\]){2,}|\\.\\.[\\/\\\\]etc[\\/\\\\](?:passwd|shadow|hosts)",
+      "flags": ["IGNORECASE"],
+      "description": "Detects directory traversal sequences such as ../../etc/passwd or ..\\..\\."
+    },
+    {
+      "id": "traversal-sensitive-os-file",
+      "name": "Directory Traversal (Sensitive OS File)",
+      "type": "directory_traversal",
+      "severity": "high",
+      "risk_score": 80,
+      "target": "path",
+      "pattern": "/etc/(?:passwd|shadow|sudoers)|boot\\.ini|windows[/\\\\]win\\.ini",
+      "flags": ["IGNORECASE"],
+      "description": "Detects direct attempts to read sensitive operating system files."
+    },
+    {
+      "id": "cmdi-shell-metachar",
+      "name": "Command Injection",
+      "type": "command_injection",
+      "severity": "critical",
+      "risk_score": 95,
+      "target": "path",
+      "pattern": "(?:;|\\||&&|`)\\s*(?:cat|ls|id|whoami|uname|wget|curl|nc|bash|sh|chmod|python)\\b",
+      "flags": ["IGNORECASE"],
+      "description": "Detects shell command injection chaining operators followed by OS commands."
+    },
+    {
+      "id": "probe-sensitive-file",
+      "name": "Sensitive File / Admin Probe",
+      "type": "reconnaissance",
+      "severity": "medium",
+      "risk_score": 50,
+      "target": "path",
+      "pattern": "(?:^|/)(?:\\.env|\\.git(?:/|$)|wp-login\\.php|wp-admin|phpmyadmin|admin/login\\.php|config\\.php\\.bak)",
+      "flags": ["IGNORECASE"],
+      "description": "Detects reconnaissance probes targeting configuration files or admin login pages."
+    },
+    {
+      "id": "scanner-user-agent",
+      "name": "Automated Attack Scanner User-Agent",
+      "type": "scanner",
+      "severity": "medium",
+      "risk_score": 45,
+      "target": "user_agent",
+      "pattern": "\\b(?:sqlmap|nikto|hydra|nmap|dirbuster|gobuster|wpscan|acunetix|masscan|nuclei)\\b",
+      "flags": ["IGNORECASE"],
+      "description": "Detects known automated vulnerability scanners or brute-force tools in the User-Agent header."
+    }
+  ]
+}
