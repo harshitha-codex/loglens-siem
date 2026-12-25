@@ -85,7 +85,7 @@ def render_dashboard(report: dict[str, Any]) -> None:
             data=json.dumps(report, indent=2),
             file_name="loglens-report.json",
             mime="application/json",
-            use_container_width=True,
+            width="stretch",
         )
     with csv_col:
         st.download_button(
@@ -93,7 +93,7 @@ def render_dashboard(report: dict[str, Any]) -> None:
             data=build_report_csv(report),
             file_name="loglens-report.csv",
             mime="text/csv",
-            use_container_width=True,
+            width="stretch",
         )
 
     if summary["parsed_lines"] == 0 and summary["failed_lines"] > 0:
@@ -167,7 +167,7 @@ def render_dashboard(report: dict[str, Any]) -> None:
                 margin={"l": 10, "r": 10, "t": 15, "b": 10},
                 legend={"orientation": "h", "y": 1.12},
             )
-            st.plotly_chart(fig_time, use_container_width=True)
+            st.plotly_chart(fig_time, width="stretch")
 
     with right:
         st.subheader("Severity Distribution")
@@ -196,7 +196,7 @@ def render_dashboard(report: dict[str, Any]) -> None:
                 height=340,
                 margin={"l": 10, "r": 10, "t": 15, "b": 10},
             )
-            st.plotly_chart(fig_sev, use_container_width=True)
+            st.plotly_chart(fig_sev, width="stretch")
 
     # Row 2: Attack Vectors Bar Chart + Attacker Geo-Map
     vec_col, map_col = st.columns([1, 1.5])
@@ -226,7 +226,7 @@ def render_dashboard(report: dict[str, Any]) -> None:
                 coloraxis_showscale=False,
                 margin={"l": 10, "r": 10, "t": 15, "b": 10},
             )
-            st.plotly_chart(fig_vec, use_container_width=True)
+            st.plotly_chart(fig_vec, width="stretch")
 
     with map_col:
         st.subheader("Attacker Geo-Map")
@@ -275,7 +275,7 @@ def render_dashboard(report: dict[str, Any]) -> None:
                 height=380,
                 margin={"l": 0, "r": 0, "t": 10, "b": 0},
             )
-            st.plotly_chart(fig_map, use_container_width=True)
+            st.plotly_chart(fig_map, width="stretch")
 
     # Top Attackers Table
     st.subheader("Top Attackers")
@@ -299,7 +299,7 @@ def render_dashboard(report: dict[str, Any]) -> None:
                 for a in attackers
             ]
         )
-        st.dataframe(df_att, use_container_width=True, hide_index=True)
+        st.dataframe(df_att, width="stretch", hide_index=True)
 
     # Threat Events Inspector with Filters
     st.subheader("Threat Events Inspector")
@@ -337,7 +337,7 @@ def render_dashboard(report: dict[str, Any]) -> None:
                 }
             )
         st.caption(f"Showing {len(filtered)} of {len(events)} tagged threat events")
-        st.dataframe(pd.DataFrame(filtered), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame(filtered), width="stretch", hide_index=True)
 
 
 def main() -> None:
@@ -362,13 +362,13 @@ def main() -> None:
         )
 
         st.markdown("**Or try a built-in demo log:**")
-        if st.button("Load Demo 1 (40 lines)", use_container_width=True):
+        if st.button("Load Demo 1 (40 lines)", width="stretch"):
             path = SAMPLE_LOGS["Demo 1 — General Attacks (40 lines)"]
             with path.open("rb") as fh:
                 st.session_state["report"] = analyze_binary_stream(fh, path.name)
             st.session_state["upload_key"] = None
 
-        if st.button("Load Demo 2 (252 lines, 24h)", use_container_width=True):
+        if st.button("Load Demo 2 (252 lines, 24h)", width="stretch"):
             path = SAMPLE_LOGS["Demo 2 — 24h E-Commerce Attacks (252 lines)"]
             with path.open("rb") as fh:
                 st.session_state["report"] = analyze_binary_stream(fh, path.name)
