@@ -104,3 +104,14 @@ def test_async_sample_job_and_bad_extension() -> None:
     assert final_status["status"] == "completed"
     # Ensure sample log file was NOT deleted
     assert SAMPLE_LOG.exists()
+
+    # Second demo log (ecommerce_attack.log)
+    eco_res = client.post("/api/jobs?sample=ecommerce")
+    assert eco_res.status_code == 202
+    eco_job_id = eco_res.get_json()["job_id"]
+    eco_status = _wait_for_job(client, eco_job_id)
+    assert eco_status["status"] == "completed"
+    eco_report = client.get(f"/api/jobs/{eco_job_id}/report").get_json()
+    assert eco_report["summary"]["parsed_lines"] == 250
+    assert eco_report["summary"]["failed_lines"] == 2
+    assert eco_report["summary"]["brute_force_ips"] == 3

@@ -156,8 +156,8 @@ export default function App() {
     }
   }
 
-  function handleLoadDemo() {
-    submitAsyncJob(fetch("/api/jobs?sample=true", { method: "POST" }));
+  function handleLoadDemo(sampleName = "demo") {
+    submitAsyncJob(fetch(`/api/jobs?sample=${sampleName}`, { method: "POST" }));
   }
 
   function handleFileUpload(file) {
@@ -248,11 +248,20 @@ export default function App() {
           )}
           <button
             className="btn btn-demo"
-            onClick={handleLoadDemo}
+            onClick={() => handleLoadDemo("demo")}
             disabled={loading}
           >
             {loading ? <Loader2 size={15} className="spinner" /> : <Play size={15} />}
             Load Demo Log
+          </button>
+          <button
+            className="btn btn-demo"
+            onClick={() => handleLoadDemo("ecommerce")}
+            disabled={loading}
+            title="Load larger 24-hour e-commerce attack log (252 lines)"
+          >
+            <Play size={15} />
+            Demo 2 (24h)
           </button>
           <button
             className="btn btn-primary"
@@ -314,9 +323,13 @@ export default function App() {
             Scanners, and 401 Brute-Force bursts, and maps attackers worldwide.
           </p>
           <div className="empty-actions">
-            <button className="btn btn-demo" onClick={handleLoadDemo}>
+            <button className="btn btn-demo" onClick={() => handleLoadDemo("demo")}>
               <Play size={15} />
               Load Demo Log
+            </button>
+            <button className="btn btn-demo" onClick={() => handleLoadDemo("ecommerce")}>
+              <Play size={15} />
+              Load Demo 2 (24h E-Commerce)
             </button>
             <button className="btn btn-primary" onClick={() => fileInputRef.current?.click()}>
               <Upload size={15} />

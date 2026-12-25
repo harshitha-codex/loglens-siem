@@ -17,6 +17,10 @@ from backend.parser import DEFAULT_CHUNK_SIZE, parse_file_summary, stream_parse_
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 SAMPLE_LOG_PATH = BASE_DIR / "sample_logs" / "demo_access.log"
+SAMPLE_LOGS = {
+    "demo": SAMPLE_LOG_PATH,
+    "ecommerce": BASE_DIR / "sample_logs" / "ecommerce_attack.log",
+}
 FRONTEND_DIST_DIR = BASE_DIR / "frontend" / "dist"
 ALLOWED_EXTENSIONS = {".log", ".txt", ".access"}
 
@@ -226,18 +230,28 @@ def create_app() -> Flask:
             )
             return jsonify(job), 202
 
-        is_sample = request.args.get("sample", "").lower() in {"1", "true", "yes"}
-        if not is_sample and request.is_json:
+        raw_sample = request.args.get("sample", "").lower()
+        sample_key: str | None = None
+        if raw_sample in {"1", "true", "yes", "demo"}:
+            sample_key = "demo"
+        elif raw_sample in SAMPLE_LOGS:
+            sample_key = raw_sample
+        elif request.is_json:
             payload = request.get_json(silent=True) or {}
-            is_sample = bool(payload.get("sample"))
+            val = payload.get("sample")
+            if val is True or val in {"demo", "true", "1"}:
+                sample_key = "demo"
+            elif isinstance(val, str) and val in SAMPLE_LOGS:
+                sample_key = val
 
-        if is_sample:
-            if not SAMPLE_LOG_PATH.exists():
-                return jsonify({"error": "Sample log file not found"}), 404
+        if sample_key is not None:
+            sample_path = SAMPLE_LOGS[sample_key]
+            if not sample_path.exists():
+                return jsonify({"error": f"Sample log '{sample_key}' not found"}), 404
             job = job_manager.submit_file(
-                file_path=SAMPLE_LOG_PATH,
-                filename=SAMPLE_LOG_PATH.name,
-                file_size_bytes=SAMPLE_LOG_PATH.stat().st_size,
+                file_path=sample_path,
+                filename=sample_path.name,
+                file_size_bytes=sample_path.stat().st_size,
                 delete_after=False,
                 sample_limit=sample_limit,
                 threat_limit=threat_limit,
